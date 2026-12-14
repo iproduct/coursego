@@ -18,7 +18,7 @@ var (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "root:root@/golang_projects_2021?parseTime=true")
+	db, err := sql.Open("mysql", "root:root@/golang_projects_2026?parseTime=true")
 	if err != nil {
 		panic(err.Error()) // Just for example purpose. You should use proper error handling instead of panic
 	}
@@ -87,7 +87,7 @@ func main() {
 		{
 			Name:        "gopher",
 			Description: sql.NullString{"Linux mascot project", true},
-			Budget:      1000,
+			Budget:      800,
 			StartDate:   t2,
 			Finished:    true,
 			CompanyID:   companies[2].ID,

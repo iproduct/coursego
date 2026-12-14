@@ -9,7 +9,7 @@ func sendTo(c chan<- int, iter int) {
 	for i := 0; i <= iter; i++ {
 		c <- i
 		//time.Sleep(time.Duration(100 * time.Millisecond))
-		<-time.After(5000 * time.Millisecond)
+		<-time.After(1000 * time.Millisecond)
 	}
 	close(c)
 }

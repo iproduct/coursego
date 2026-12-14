@@ -23,6 +23,6 @@ func main() {
 	// Serve the embedded static directory over HTTP
 	http.Handle("/static/", http.FileServer(http.FS(staticFiles)))
 
-	fmt.Println("Server running on :8001...")
-	http.ListenAndServe(":8001", nil)
+	fmt.Println("Server running on :8009...")
+	http.ListenAndServe(":8009", nil)
 }

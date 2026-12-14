@@ -9,6 +9,7 @@ import (
 func main() {
 	go compute3("compute!")
 	time.Sleep(5 * time.Second)
+	fmt.Println("Program finished.")
 }
 func compute3(msg string) {
 	//rand.Seed(time.Now().UnixNano())

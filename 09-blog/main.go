@@ -95,14 +95,14 @@ func main() {
 	}
 
 	//container := container.NewInMemory()
-	//container := container.NewMySQLStore(container.MySQLOptions{
-	//	URI: fmt.Sprintf("%s:%s@tcp(127.0.0.1:3306)/09-blog?parseTime=true", "root", "root"), //os.Getenv("DB_USER"), os.Getenv("DB_PASS")),
-	//})
-	container := container.NewMongoStore(container.MongoOptions{
-		URI:        "mongodb://localhost:27017",
-		Database:   "09-blog",
-		Collection: "posts",
+	container := container.NewMySQLStore(container.MySQLOptions{
+		URI: fmt.Sprintf("%s:%s@tcp(127.0.0.1:3306)/09-blog?parseTime=true", "root", "root"), //os.Getenv("DB_USER"), os.Getenv("DB_PASS")),
 	})
+	//container := container.NewMongoStore(container.MongoOptions{
+	//	URI:        "mongodb://localhost:27017",
+	//	Database:   "09-blog",
+	//	Collection: "posts",
+	//})
 	err := container.Init()
 	if err != nil {
 		log.Fatalf("failed to init store: %s", err)

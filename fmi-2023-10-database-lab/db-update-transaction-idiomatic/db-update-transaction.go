@@ -12,7 +12,7 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "root:root@/golang_projects_2024?parseTime=true")
+	db, err := sql.Open("mysql", "root:root@/golang_projects_2026?parseTime=true")
 	if err != nil {
 		panic(err.Error()) // Just for example purpose. You should use proper error handling instead of panic
 	}
@@ -44,8 +44,8 @@ func main() {
 	utils.PrintProjects(projects)
 
 	// Update project budgets by subtracting $1000 from old projects and adding money to new projects after 01.01.2000
-	startDate, _ := time.Parse("2006-Jan-01", "2022-Jan-01")
-	err = UpdateProjectBudgets(ctx, db, 1000, startDate)
+	startDate, _ := time.Parse("2006-Jan-01", "2026-Jan-01")
+	err = UpdateProjectBudgets(ctx, db, 400, startDate)
 	if err != nil {
 		log.Println(err)
 	}
@@ -62,7 +62,7 @@ func main() {
 func UpdateProjectBudgets(ctx context.Context, db *sql.DB, amount float64, newProjectsStart time.Time) error {
 
 	// Get a Tx for making transaction requests.
-	tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelSerializable})
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return fail(err)
 	}

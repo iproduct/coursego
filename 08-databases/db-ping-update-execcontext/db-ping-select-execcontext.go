@@ -17,7 +17,7 @@ var (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "root:root@/golang_projects_2021?parseTime=true")
+	db, err := sql.Open("mysql", "root:root@/golang_projects_2026?parseTime=true")
 	if err != nil {
 		panic(err.Error()) // Just for example purpose. You should use proper error handling instead of panic
 	}
@@ -57,14 +57,18 @@ func main() {
 		log.Fatal(err)
 	}
 	utils.PrintProjects(projects)
-	//for i, proj := range projects {
-	//	log.Printf("%d: %v\n", i+1, proj)
-	//}
+	for i, proj := range projects {
+		log.Printf("%d: %v\n", i+1, proj)
+	}
 
 	// Update project budgets by 10% increase for project after 2020
 	loc, _ := time.LoadLocation("Europe/Sofia")
+	//const shortForm = "2010-Jan-10"
 	const shortForm = "2006-Jan-02"
-	startDate, _ := time.ParseInLocation(shortForm, "2020-Jan-01", loc)
+	startDate, err := time.ParseInLocation(shortForm, "2021-Jan-10", loc)
+	if err != nil {
+		log.Fatal(err)
+	}
 	result, err := conn.ExecContext(ctx, `UPDATE projects SET budget = ROUND(budget * 1.5) WHERE start_date > ?;`, startDate)
 	if err != nil {
 		log.Fatal(err)

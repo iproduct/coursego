@@ -18,7 +18,7 @@ func firstLeaked(dbs []string) string {
 }
 
 func firstFixed(dbs []string) string {
-	result := make(chan string, 3)
+	result := make(chan string, len(dbs))
 	for _, db := range dbs {
 		go func(db string) {
 			result <- request(db)
@@ -47,7 +47,7 @@ func main() {
 	rand.Seed(time.Now().Unix())
 
 	fmt.Println(runtime.NumGoroutine())
-	res := firstFixed2([]string{"db1", "db2", "db3"})
+	res := firstFixed([]string{"db1", "db2", "db3"})
 	fmt.Println("res", res)
 
 	time.Sleep(time.Second)

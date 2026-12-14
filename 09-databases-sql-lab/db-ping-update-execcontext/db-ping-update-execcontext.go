@@ -12,7 +12,7 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "root:root@/golang_projects_2025?parseTime=true")
+	db, err := sql.Open("mysql", "root:root@/golang_projects_2026?parseTime=true")
 	if err != nil {
 		panic(err)
 	}
