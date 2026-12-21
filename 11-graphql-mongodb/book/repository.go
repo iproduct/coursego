@@ -26,7 +26,7 @@ func GetBookByName(ctx context.Context, name string) (result interface{}) {
 	return book
 }
 
-func GetBookList(ctx context.Context, limit int) (result interface{}) {
+func GetBookList(ctx context.Context, limit int) (result []Book) {
 	var book Book
 	var books []Book
 

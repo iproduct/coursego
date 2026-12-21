@@ -4,8 +4,7 @@ app:
   port: "8080"
   host: "localhost"
   service: "http"
-  context:
-    timeout: 2
+  timeout: 2
 databases:
   mongodb:
     name: "graphql_books"

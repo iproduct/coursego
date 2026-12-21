@@ -1,7 +1,7 @@
 // queries
 
 {
-  todo(id: "b") {
+  todo {
     id
     text
     done

@@ -9,6 +9,7 @@ type app struct {
 	Pem_key     string `yaml:"pem_key"`
 	Host        string `yaml:"host"`
 	Stage       string `yaml:"stage"`
+	timeout     int    `yaml:"context,omitempty"`
 }
 
 type database struct {

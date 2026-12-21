@@ -18,5 +18,5 @@ func (e *Environment) InitMongoDB() (db *mongo.Database, err error) {
 	}
 	Mongodb = client.Database(e.Databases["mongodb"].Name)
 	log.Println("Mongodb Ready!!!")
-	return db, err
+	return Mongodb, err
 }
